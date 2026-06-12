@@ -11,11 +11,11 @@ const btnClear = document.querySelector('.btnClear');
 
 btnSelect.addEventListener('click', () => {
     noOfSquares = prompt("Grid size: ","16");
-    if (noOfSquares <= 64) {  
+    if (noOfSquares <= 100) {  
         createGrid();
     }
     else {
-        alert("Max Grid size is 64");
+        alert("Max Grid size is 100");
     }
 })
 
