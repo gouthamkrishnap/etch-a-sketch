@@ -5,6 +5,7 @@ let setcolor = "gray";
 let isDrawing = false;
 const btnBlack = document.querySelector('.btnBlack');
 const btnRandomize = document.querySelector('.btnRandomize');
+const btnRainbow = document.querySelector('.btnRainbow');
 const btnEraser = document.querySelector('.btnEraser');
 const btnClear = document.querySelector('.btnClear');
 
@@ -39,7 +40,12 @@ function createGrid() {
     pixels.forEach(pixel => {
         pixel.addEventListener("mouseenter",() => {
             if(isDrawing){
-                pixel.style.backgroundColor = setcolor;
+                if(setcolor === "rainbow"){
+                    pixel.style.backgroundColor = randomize();
+                }
+                else{
+                    pixel.style.backgroundColor = setcolor;
+                }
             }
             else{
                 pixel.classList.add('pointer')
@@ -56,7 +62,7 @@ function createGrid() {
 document.addEventListener('mousedown', () => isDrawing = true);
 document.addEventListener('mouseup', () => isDrawing = false);
 
-btnBlack.addEventListener("click", () => {
+btnBlack.addEventListener('click', () => {
     setcolor = "black";
 }); 
 
@@ -70,6 +76,10 @@ function randomize(){
 
 btnRandomize.addEventListener('click', () => {
     setcolor = randomize();
+})
+
+btnRainbow.addEventListener('click', () => {
+    setcolor = "rainbow";
 })
 
 btnEraser.addEventListener('click', () => {
