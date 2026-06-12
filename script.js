@@ -3,8 +3,13 @@ let noOfSquares = 16;
 const btnSelect = document.querySelector('.btnSelect');
 
 btnSelect.addEventListener('click', () => {
-    noOfSquares = prompt("Number of squares: ","16");
-    createGrid();
+    noOfSquares = prompt("Grid size: ","16");
+    if (noOfSquares <= 64) {  
+        createGrid();
+    }
+    else {
+        alert("Max Grid size is 64");
+    }
 })
 
 createGrid();
