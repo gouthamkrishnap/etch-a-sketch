@@ -6,6 +6,7 @@ let isDrawing = false;
 const btnBlack = document.querySelector('.btnBlack');
 const btnRandomize = document.querySelector('.btnRandomize');
 const btnEraser = document.querySelector('.btnEraser');
+const btnClear = document.querySelector('.btnClear');
 
 btnSelect.addEventListener('click', () => {
     noOfSquares = prompt("Grid size: ","16");
@@ -73,4 +74,8 @@ btnRandomize.addEventListener('click', () => {
 
 btnEraser.addEventListener('click', () => {
     setcolor = "";
+})
+
+btnClear.addEventListener('click', () => {
+    createGrid();
 })
