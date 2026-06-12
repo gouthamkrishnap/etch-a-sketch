@@ -11,3 +11,15 @@ for(let i=0; i<16; i++){
     }
     container.appendChild(containerRow);
 }
+
+const pixels = document.querySelectorAll('.pixel');
+
+pixels.forEach(pixel => {
+    pixel.addEventListener("mouseenter",() => {
+        pixel.style.backgroundColor = 'gray';
+    })
+    pixel.addEventListener("mouseleave",() => {
+        pixel.style.backgroundColor = '';
+    })
+
+});
