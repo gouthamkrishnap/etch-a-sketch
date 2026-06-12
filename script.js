@@ -6,7 +6,7 @@ for(let i=0; i<16; i++){
     
     for(let j=0; j<16; j++){
         const pixel = document.createElement('div');
-        pixel.classList.add(`row${i+1}`,`colomn${j+1}`,"pixel")
+        pixel.classList.add(`row${i+1}`,`column${j+1}`,"pixel")
         containerRow.appendChild(pixel);
     }
     container.appendChild(containerRow);
