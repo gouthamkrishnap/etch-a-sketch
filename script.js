@@ -1,6 +1,9 @@
 const container = document.querySelector('.container');
 let noOfSquares = 16;
 const btnSelect = document.querySelector('.btnSelect');
+let setcolor = "gray";
+let isDrawing = false;
+const btnBlack = document.querySelector('.btnBlack');
 
 btnSelect.addEventListener('click', () => {
     noOfSquares = prompt("Grid size: ","16");
@@ -32,11 +35,24 @@ function createGrid() {
 
     pixels.forEach(pixel => {
         pixel.addEventListener("mouseenter",() => {
-            pixel.style.backgroundColor = 'gray';
+            if(isDrawing){
+                pixel.style.backgroundColor = setcolor;
+            }
+            else{
+                pixel.classList.add('pointer')
+            }
         })
         pixel.addEventListener("mouseleave",() => {
-            pixel.style.backgroundColor = '';
+            if(!isDrawing){
+                pixel.classList.remove('pointer');
+            }
         })
     });
 }
 
+document.addEventListener('mousedown', () => isDrawing = true);
+document.addEventListener('mouseup', () => isDrawing = false);
+
+btnBlack.addEventListener("click", () => {
+    setcolor = "black";
+}); 
