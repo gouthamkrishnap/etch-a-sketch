@@ -4,6 +4,7 @@ const btnSelect = document.querySelector('.btnSelect');
 let setcolor = "gray";
 let isDrawing = false;
 const btnBlack = document.querySelector('.btnBlack');
+const btnRandomize = document.querySelector('.btnRandomize');
 
 btnSelect.addEventListener('click', () => {
     noOfSquares = prompt("Grid size: ","16");
@@ -56,3 +57,15 @@ document.addEventListener('mouseup', () => isDrawing = false);
 btnBlack.addEventListener("click", () => {
     setcolor = "black";
 }); 
+
+function randomize(){
+    const r =Math.floor(Math.random() * 256);
+    const g =Math.floor(Math.random() * 256);
+    const b =Math.floor(Math.random() * 256);
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
+btnRandomize.addEventListener('click', () => {
+    setcolor = randomize();
+})
