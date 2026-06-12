@@ -1,0 +1,13 @@
+const container = document.querySelector('.container');
+
+for(let i=0; i<16; i++){
+    const containerRow = document.createElement('div');
+    containerRow.classList.add("containerRow");
+    
+    for(let j=0; j<16; j++){
+        const pixel = document.createElement('div');
+        pixel.classList.add(`row${i+1}`,`colomn${j+1}`,"pixel")
+        containerRow.appendChild(pixel);
+    }
+    container.appendChild(containerRow);
+}

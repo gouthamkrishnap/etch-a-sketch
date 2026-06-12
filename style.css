@@ -1,0 +1,19 @@
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.containerRow {
+    display: flex;
+}
+
+.pixel {
+    width: 16px;
+    height: 16px;
+    border: 2px solid black;
+}
